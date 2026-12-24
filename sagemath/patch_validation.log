@@ -1,0 +1,6 @@
+Pinned-source hash and patch application: PASS
+patched factory AST validation: PASS
+custom GF49: Matrix_generic_dense is_conway= False
+default GF49: Matrix_gfpn_dense is_conway= True
+2x2 and 2x3*3x2 scalar oracles: PASS
+Installed source unchanged: PASS

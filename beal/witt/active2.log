@@ -1,0 +1,26 @@
+✔ [3676/3677] Built QuotientBridge (18s)
+⚠ [3677/3677] Built ActiveTarget (14s)
+warning: ActiveTarget.lean:33:20: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+Build completed successfully (3677 jobs).
+'WittReview.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.clipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.greedy_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.filtration_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.filtration_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.fullPivotCost_eq_weights_add_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.truncatedPivotCost_eq_full_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.six_pivot_costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.stable_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.quotient_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.quotient_all_depths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.denominator_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.restrict_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.restrict_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WittReview.targetEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 20 axiom checks.
+1160 exact weighted image-size checks passed

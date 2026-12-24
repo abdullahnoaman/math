@@ -1,0 +1,11 @@
+Command (Sage 10.9; isolated generic-backend control):
+
+    sage -c "R.<x> = GF(7)[]; F.<b> = GF(49, modulus=x^2+x-1); M=matrix(F,[[b]],implementation='generic'); print(type(M).__name__, (M*M)[0,0], b*b, (M*M)[0,0] == b*b); from sage.matrix.matrix_space import get_matrix_class; print(type(matrix(F,[[b]])).__name__, get_matrix_class(F,1,1,False,None).__name__)"
+
+Output:
+
+    Matrix_generic_dense 6*b + 1 6*b + 1 True
+    Matrix_gfpn_dense Matrix_gfpn_dense
+
+The explicit generic backend is correct; the default factory still selects the
+affected MeatAxe backend.

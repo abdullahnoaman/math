@@ -1,0 +1,16 @@
+All 924 patched source files match the audited tree.
+Running lake env lean --version
+Running lake build OAI.NumberTheory.Beal.Main
+Running lake env lean Audit.lean
+Running lake env lean Final.lean
+'OAI.NumberTheory.Beal.Pair.bound355_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.bound355' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.sum355_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.bound355_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.sum355_refined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.bound377' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.bothSeven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.bound375_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.Pair.sum_ge_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OAI.NumberTheory.Beal.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS — 924 modules and ten axiom checks.

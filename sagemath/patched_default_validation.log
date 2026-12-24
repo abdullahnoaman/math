@@ -1,0 +1,9 @@
+$ sage -python patched_default_validation.py
+temporary patched module override: PASS
+ordinary matrix(F, ...) default dispatch: PASS
+all 21 irreducible GF(49) moduli: PASS
+controls (Conway, sparse, GF(343), 2x2 oracle): PASS
+installed matrix_space.py unchanged: PASS
+
+The installed Sage 10.9 source hash was checked against source_manifest.md.
+The fallback was applied only to a TemporaryDirectory source copy.

@@ -1,0 +1,5 @@
+Abdullah Noaman, AI-assisted research. Upstream OpenAI sources and patch
+context retain their included license notices. The spectral project consists
+of local extensions importing Mathlib and local MathProofs modules. It cites
+the spectral paper and includes no copy of that paper. No new blanket
+license is asserted. External packages are obtained through Lake.

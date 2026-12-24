@@ -1,0 +1,40 @@
+\input{style}
+\newcommand{\shorttitle}{Signature ranks at conductors 163 and 197}
+\begin{document}
+\heading{A parity obstruction in two applications of Sahoo's Corollary 1.12}{The real circular-unit signatures at prime conductors 163 and 197 have deficiencies two and three. The resulting parity obstruction affects the application of Propositions 1.9 and 1.10 in \href{https://arxiv.org/html/2509.21083v1}{Sahoo, arXiv:2509.21083v1}. The Diophantine conclusions follow independently from the Beal theorem linked below.}
+\section{A finite certificate}
+Put $K=\mathbb Q(\zeta_r+\zeta_r^{-1})$ and $n=(r-1)/2$. Let $E$ denote its unit group and $C$ the real circular units. Use the generators $-1$ and the sine quotients $\eta_a=(\zeta_r^a-\zeta_r^{-a})/(\zeta_r-\zeta_r^{-1})$, $2\le a\le n$. Index real embeddings by $1\le k\le n$. Encode a negative sign by one. The first row is all ones, and the remaining rows satisfy
+\[
+ M_{a,k}=\mathbf 1_{\{(ak\bmod r)>n\}} .
+\]
+Indeed the denominator has positive sine and the numerator has negative sine precisely in the indicated range. Binary elimination gives
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+$r$ & $n$ & $\operatorname{rank}_{\mathbb F_2}M$ & Deficiency & Witness weight\\\midrule
+163 &81&79&2&53\\
+197 &98&95&3&55\\\bottomrule
+\end{tabular}
+\end{center}
+For either row set printed by \texttt{verify\_f2.py}, the selected rows sum to zero over $\mathbb F_2$. Even one such nonempty relation suffices to prove deficiency. For the generator identification, choose $2t\equiv1-a\pmod r$. Under $\zeta_r\mapsto\zeta_r^2$, the standard circular unit $\zeta_r^t(1-\zeta_r^a)/(1-\zeta_r)$ maps to $\eta_a$. This automorphism preserves the circular-unit group.
+
+\section{Consequence for the narrow class number}
+Write $h$ and $h_{\rm nar}$ for the ordinary and narrow class numbers. Use the prime-conductor circular-unit index $[E:C]=h$ and the signature formula
+\[
+ h_{\rm nar}=h\,2^{n-\dim_{\mathbb F_2}\operatorname{sgn}(E)} .
+\]
+If $h$ is even, the result follows directly. If $h$ is odd, every element of $E/C$ is a square, so $E=CE^2$ and the two signature images coincide. The table again forces even $h_{\rm nar}$. 
+\noindent\textbf{Impact.} Only $2^{79}/2^{81}=1/4$ and $2^{95}/2^{98}=1/8$ of all sign patterns occur among the respective circular units. The oddness hypothesis fails at both primes, so this route through Sahoo's propositions does not apply. Independent column elimination (\texttt{check\_all.py}) gives full circular signature rank at the other 27 conductors in the list. This checks only the signature condition. At 163 and 197 the order of 2 modulo sign is respectively 81 and 98, so the inertness test passes in both cases.
+\newpage
+
+\section{A known class-number conclusion}
+\href{https://www.cambridge.org/core/journals/nagoya-mathematical-journal/article/note-on-the-equivalence-of-the-parity-of-class-numbers-and-the-signature-ranks-of-units-in-cyclotomic-fields/DFAAD1914CA2C856EA78ECBE4E2E2BC9}{Dummit, Proposition 2}, in \emph{A note on the equivalence of the parity of class numbers and the signature ranks of units in cyclotomic fields}, records the rank $79$ of the circular signatures at conductor $163$ (crediting Davis), and proves that the ordinary and narrow class numbers are equal and divisible by four. In particular, divisibility is unconditional; this note does not assert that either class number is exactly four. Dummit's result also explains the distinction used here: the full unit group realizes every signature even though the circular units do not.
+
+\section{Relation to the Diophantine conclusion}
+The correction above concerns only the route through Sahoo's odd narrow-class-number hypothesis. The Diophantine conclusion follows independently from OpenAI's pinned Beal theorem, \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Beal/Main.lean}{\texttt{Beal/Main.lean}}. Sahoo's equation is
+\[
+ a^{2p}+b^{2q}=c^r.
+\]
+For a nontrivial solution, $abc\ne0$. The two powers on the left are positive, so $c^r>0$; since $r$ is odd, $c>0$. Taking absolute values of the first two bases gives three positive bases with exponents $2p,2q,r\ge3$. Beal then forces a common prime divisor, contradicting primitivity. This argument applies to every pair of primes $p,q$ in the cited corollary and is independent of the circular-signature parity computation.
+
+{\small\textbf{Inputs.} L.\ C.\ Washington, \textit{Introduction to Cyclotomic Fields}, 2nd ed., \S8 (including Lemma 8.1 and Theorem 8.2); Dummit, Proposition 2; and the ordinary-to-narrow exact sequence. The accompanying Lean certificates verify finite relations only. The circular-unit identification, class-number statements, and Beal bridge use these external results.}
+\end{document}

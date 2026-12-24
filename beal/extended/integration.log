@@ -1,0 +1,8 @@
+✔ [1201/1203] Built OAI.NumberTheory.Beal.Pair.Ranges (525ms)
+✔ [1202/1203] Built OAI.NumberTheory.Beal.Pair.Verify (280s)
+✔ [1203/1203] Built OAI.NumberTheory.Beal.Pair.Rectangles (4.1s)
+Build completed successfully (1203 jobs).
+✔ [5238/5239] Built OAI.NumberTheory.Beal.Pair (3.2s)
+✔ [5239/5239] Built OAI.NumberTheory.Beal.Main (34s)
+Build completed successfully (5239 jobs).
+'OAI.NumberTheory.Beal.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,21 @@
+x^2 + 1 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 2 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 4 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + x + 3 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + x + 4 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + x + 6 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 2*x + 2 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 2*x + 3 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 2*x + 5 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 3*x + 1 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 3*x + 5 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 3*x + 6 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 4*x + 1 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 4*x + 5 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 4*x + 6 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 5*x + 2 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 5*x + 3 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 5*x + 5 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 6*x + 3 Matrix_gfpn_dense Conway True errors 0 errors with a prime-field operand 0
+x^2 + 6*x + 4 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0
+x^2 + 6*x + 6 Matrix_gfpn_dense Conway False errors 1764 errors with a prime-field operand 0

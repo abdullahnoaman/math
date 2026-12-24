@@ -1,0 +1,4 @@
+Cascade spacing rational audit passed: 13 checks
+DVR analogue only: rational inverse Vandermonde threshold audit
+passed=2214 total=2214
+counts_by_subset_size=1:72, 2:252, 3:504, 4:630, 5:504, 6:252

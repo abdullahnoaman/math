@@ -1,0 +1,12 @@
+diff --git a/src/sage/matrix/matrix_space.py b/src/sage/matrix/matrix_space.py
+--- a/src/sage/matrix/matrix_space.py
++++ b/src/sage/matrix/matrix_space.py
+@@ -225,5 +225,8 @@ def get_matrix_class(R, nrows, ncols, sparse, implementation):
+ 
+                 if (not R.is_prime_field()) and R.order() < 256:
++                    if not R.is_conway():
++                        from . import matrix_generic_dense
++                        return matrix_generic_dense.Matrix_generic_dense
+                     try:
+                         from . import matrix_gfpn_dense
+                         return matrix_gfpn_dense.Matrix_gfpn_dense

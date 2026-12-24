@@ -1,0 +1,256 @@
+\input{style}
+\newcommand{\shorttitle}{Height bounds for primitive sums of powerful integers}
+\begin{document}
+\heading{Sharper height bounds for primitive sums of powerful integers and applications to Beal's conjecture}{Using the degree-six and degree-twelve estimates in OpenAI's proof of Beal's conjecture, we prove that every primitive sum of $x^i,y^j,z^k$ with $i\ge3$ and $j,k\ge5$ satisfies $y+z<6359^3$. This is $23.54\%$ below the fifth-power descent cutoff $6954^3$. For $j,k\ge7$, we lower the height ceiling from 102 to 95 bits. In the cube branch this reduces the number of exponent pairs from 300 to 253 and eliminates $74.61\%$ of positive base pairs before sieving. When the seven-full term is at least the five-full term we prove simultaneous 102- and 75-bit bounds, removing a case split. A clean Lean build verified the modified proof across all 924 required OpenAI modules.
+
+Separately, under the manuscript's local estimates for three 3-full terms with two 4-full away from 3, we lower the magnitude bound from $2^{57}$ to $2^{56.69}$, a $19.34\%$ reduction.
+
+We prove that $4.526345\ldots$ is optimal for the original spectral expression. Retaining spacing information earlier in the argument yields a sufficient coefficient of $4.486$ under explicit comparison hypotheses. This reduces the coefficient by $0.891\%$ and leaves the limiting Beal constants unchanged.
+
+For six embeddings at $p=7$, we prove that four Witt digits are necessary and sufficient for the specified containment, reducing the sufficient count of 24 by $83.33\%$. Using the normalized length law, we derive an exact finite-depth colength formula and stabilization threshold for first-order scalar evaluations. The formula quantifies the deficit before stabilization at every depth.}
+\section{OpenAI's proof and the main result}
+Beal's conjecture states that if $a^i+b^j=c^k$ in positive integers with $i,j,k>2$, then the bases share a prime factor. OpenAI's \src{preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026}{\textit{Beal's conjecture and primes of order three}} and the accompanying \src{lean/OAI/NumberTheory/Beal}{Lean formalization} establish the result. We use the December 14, 2026 manuscripts and the December 19 Git revision \texttt{25d68c0}. The manuscript and the formalization use different arguments in places. We identify the source of each comparison.
+
+OpenAI bounds fifth powers before descent and higher powers before a finite search. We sharpen both steps. The intermediate estimates apply to powerful integers without invoking the final Beal theorem. Their role is to reduce the search needed to prove exclusion.
+
+\noindent\textbf{Guide to the results.} Section 2 compares the estimates with OpenAI's \texttt{bound355} and \texttt{twoFifth\_sorted}. Sections 3 and 4 give the uniform exponent result and the smaller finite search. Sections 5--7 examine separate estimates in the manuscripts. Those estimates are independent of the Lean change in Sections 1--4.
+\newpage
+\subsection*{Height and base bounds}
+An integer is $k$-full if each prime dividing it occurs with multiplicity at least $k$. A primitive sum consists of three pairwise coprime positive integers, one equal to the sum of the other two.
+Let $X,Y,Z$ be the magnitudes of a primitive zero sum, respectively 3-full, 5-full and 5-full, with $Z\le Y$. Write $H=\log\max(X,Y,Z)$.
+
+\noindent\textbf{Theorem 1.} \textit{Assume the degree-six and degree-twelve estimates stated in Section 2. Then}
+\[
+ Y^{39}<2^{7388},\qquad Z^{25}<2^{3929}.
+\]
+\textit{In particular, if $Y=y^5$ and $Z=z^5$ for positive integers $y,z$, then}
+\[
+ \boxed{y+z<6359^3}.
+\]
+This ceiling is $23.54\%$ below the descent cutoff $6954^3$. The proof appears in Section 2. The change strengthens an intermediate estimate and leaves the final theorem unchanged.
+
+
+\section{A second use of the degree-six inequality}
+OpenAI's \texttt{bound355} gives $Y<2^{191}$ and $Z<2^{165}$. The main point is to use a stronger estimate for $Z$ only where the degree-twelve inequality is needed. Write $L=\log 2$. For the terms in Theorem 1 the relevant hypotheses are
+\begin{align*}
+ .25609\log Y+.11453\log Z&\le H/3+2.333 &&(H\ge30),\\
+ .2001\log X&\le4.39+\tfrac13\log(\sqrt Y+\sqrt Z) &&(H\ge60).
+\end{align*}
+
+\textit{First separation.} If $H<157.16L$, the two power bounds below are immediate. Otherwise, since $H\le L+\log Y$, the first inequality gives $\log Z\le H-18L$. Each of $X,Y$ is at least $e^H-Z$. Hence for $T=X,Y$ we have $\log T\ge H-10^{-5}$, using $-\log(1-2^{-18})<10^{-5}$.
+
+\textit{Second separation.} When $H\ge185L$, substitute the new lower bound for $\log Y$ back into the same degree-six inequality. It yields $\log Z\le H-30L$. The square-root sum therefore has logarithm at most $H/2+2^{-15}$. The degree-twelve inequality gives
+\[
+ .2001(H-10^{-5})\le 4.39+\frac{H/2+2^{-15}}{3},
+ \qquad H<\frac{7388}{39}L.
+\]
+The last bound also holds trivially below $185L$. A final substitution into the degree-six inequality now gives $\log Z<(3929/25)L$. In integer form,
+\[
+ Y^{39}<2^{7388},\qquad Z^{25}<2^{3929}.
+\]
+Comparing powers of natural numbers gives
+\[
+ y<254201129974,\qquad z<2897175632,\qquad y+z<6359^3.
+\]
+\noindent\textbf{Impact.} OpenAI bounds $y$ and $z$ separately by $316\,000\,000\,000$ and $2^{33}$ before using the descent cutoff $6954^3$. We compare with both benchmarks. The percentages for $Y,Z$ compare magnitudes, using $100(1-2^{e_{\rm new}-e_{\rm old}})$.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Quantity & OpenAI ceiling & Refined ceiling & Reduction\\\midrule
+$Y$ & $2^{191}$ & $2^{7388/39}$ & $66.18\%$\\
+$Z$ & $2^{165}$ & $2^{3929/25}$ & $99.56\%$\\
+$y+z$ (descent cutoff) & $6954^3$ & $6359^3$ & $23.54\%$\\
+$y+z$ (sum of bounds) & $324\,589\,934\,592$ & $6359^3$ & $20.78\%$\\\bottomrule
+\end{tabular}
+\end{center}
+These reductions quantify additional margin in an already proved case. They do not measure the number of cases eliminated or the time required to verify the proof.
+
+\textbf{Verification.} A clean Lean 4.34.1 build compiled all 924 OpenAI modules in the dependency closure of \texttt{Beal.Main}, including the modified finite sieve. The build reused external Mathlib packages. All 924 source digests and ten declaration audits passed. The spectral and Witt projects are separate.
+\section{Uniform bounds and the seven-full case}
+\textbf{Corollary 2.} \textit{Under the hypotheses on the two degree estimates from Theorem 1, let $x^i,y^j,z^k$ form a primitive sum with $i\ge3$ and $j,k\ge5$. Then $y+z<6359^3$.}
+
+\textit{Proof.} A positive $j$th power is $j$-full and hence 5-full when $j\ge5$. Order the last two powers by magnitude, apply Theorem 1, and use $y^5\le y^j$ and $z^5\le z^k$. The sum is symmetric, so reversing the order has no effect. The Lean theorem \texttt{sum\_ge\_five} requires no primality hypothesis on the exponents.
+
+\textbf{Theorem 3.} \textit{Assume the degree-six inequality and the rational estimate \texttt{c6} of the formalization. If $X,Y,Z$ form a primitive sum and are respectively 3-full, 7-full and 7-full, then}
+\[
+ \max(X,Y,Z)<2^{95}.
+\]
+\textit{Proof.} Take $Z\le Y$, put $L=\log 2$, and suppose $H\ge95L$. For a primitive sum $(X,U,V)$ with respective fullness at least $(3,5,6)$, the rational input \texttt{c6} is
+\[
+ .40026\log X\le \log(U^{1/3}+V^{1/3})+3.002+\tfrac1{30}\log U.
+\]
+The degree-six input below applies for $H\ge30$. Retaining both seven-full weights in the degree-six estimate gives
+\[
+ .28297\log Y+.13496\log Z\le H/3+2.333.
+\]
+Since $\log Y\ge H-L$, we obtain $\log Z\le H-30L$. As in Section 2, $\log X,\log Y\ge H-10^{-5}$. Apply \texttt{c6} with $Z$ in the term charged separately. The cube-root sum contributes at most $H/3+2^{-10}$ to its right side. Therefore
+\begin{align*}
+ .40026(H-10^{-5})&\le H/3+2^{-10}+3.002+(\log Z)/30,\\
+ .13496\log Z&\le (1/3-.28297)H+2.333+.28297\cdot10^{-5}.
+\end{align*}
+Substituting the second bound in the first contradicts $H\ge95L$ using $L>.6931471803$. This proof uses no degree-twelve estimate.
+
+\textbf{Impact.} OpenAI's argument weakened one seven-full hypothesis to five-full and used a 102-bit bound for both powers. The new ceiling is $1/128$ of that value. For seventh powers the largest permitted positive base drops from $24\,346$ to $12\,173$. The change applies to the entire family $i\ge3$, $j,k\ge7$.
+\newpage
+\section{Effect on the finite verification}
+In the reduced cube branch, both remaining exponents are either 5 or primes at least 7. The following comparison concerns the implementation of \texttt{Pair.exclude}. In the last row the first exponent is at least four.
+\begin{center}
+\begin{tabular}{lll}\toprule
+Family & OpenAI bound or cap & Revised bound or cap\\\midrule
+$(3,5,5)$ & $y+z<6954^3$ & $y+z<6359^3$\\
+$(3,5,k)$, $k\ge7$ & exponent cap 103 & cap 101\\
+$(3,j,k)$, $7\le j\le k$ & 102 bits, cap 103 & 95 bits, cap 97\\
+$4\le i\le j\le k$ & 74 bits or fourth powers & unchanged\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Mixed powers.} For $Y$ seven-full, $Z$ five-full and $Z\le Y$, the new lemma \texttt{bound375\_direct} gives $Y<2^{102}$ and $Z<2^{75}$ together. Below 75 bits both follow immediately. Between 75 and 90 bits, use the degree-six weights $(.28297,.11453)$ and $\log Y\ge H-L$. Above that range the same estimate gives an 18-bit gap. If $H\ge102L$, substituting $\log Y\ge H-10^{-5}$ yields a 27-bit gap, and \texttt{c6} with cube-root loss $2^{-9}$ gives a contradiction. The reverse ordering retains the existing 129- and 99-bit bounds. This removes one case split in the caller. Both search rectangles remain necessary in this implementation.
+
+\textbf{Counting convention.} If $u^e<2^{m+1}$ and $e>m$, a positive base must be one. Replacing $e$ by $m$ then preserves its value. Choose prime caps 101 and 97 in the two branches. For the latter branch let $E$ be the list returned by \texttt{exps} and $r_b(j)=\max\{u\ge1:u^j<2^b\}$. Before sieving, count $\sum_{j,k\in E,\ j\le k}r_b(j)r_b(k)$.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Seven-full branch & OpenAI & This work & Reduction\\\midrule
+Exponent pairs & 300 & 253 & $15.67\%$\\
+Positive base pairs & $618\,783\,610$ & $157\,118\,481$ & $74.61\%$\\\bottomrule
+\end{tabular}
+\end{center}
+These counts describe positive rectangles before sign choices, congruence filters and early exits. They do not predict runtime. The script \texttt{count.py} reproduces them by integer comparisons. The all-four branch already has a stronger separate bound. The other reduced families with middle exponent below five lie outside Corollary 2.
+\newpage
+\section{A manuscript height bound}
+In the last clause of Theorem 1.2 of the \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}{Beal manuscript}, take a primitive zero sum of three nonzero 3-full integers. Suppose a designated pair is 4-full away from 3. Write $T$ for the remaining term, $M$ for the largest magnitude, $H=\log M$ and $a=|T|/M$. Under the estimates of Sections 7.1--7.3 we obtain
+\[
+ H<39.294,\qquad M<2^{56.69}.
+\]
+The exponent is a real upper bound for $\log_2 M$. Integrality of $M$ does not force the exponent to be integral.
+
+\textit{Case $a\le 1/2$.} The scaled magnitudes are $a,1-a,1$. Use the paper's $D$ estimate with $B$ largest. Neither measured term contributes to $\sigma$. The even term is $T$ or has order at least four, giving a saving of at least $0.3065$. Retain the root test in Lemma 7.2. Equation (7.1) gives
+\begin{align*}
+ (.17311-1/6)H &< \tfrac12\log(1.87)+(1/4+7/78)\log 3\\
+ &\quad -.256040-(.3065-.05112)\log 2.
+\end{align*}
+Thus $H<39.291$.
+
+\textit{Case $a>1/2$.} Use the $X$ estimate measuring $T$. In (7.2) use $\Sigma=\sigma(T)\le H+\log a$ and retain
+\[
+ C=(1/4+5/36)\log 3-.31891+(\log 2)/6.
+\]
+For $a=1$ the logarithmic penalty vanishes. Otherwise use the smaller bound from Lemma 7.2. Consequently
+\[
+ (.10009-1/12)H<C+\max\{.368,\ .3652+.10009\log 2\}.
+\]
+This gives the asserted bound.
+
+\noindent\textbf{Impact.} Replacing $2^{57}$ by $2^{56.69}$ lowers the magnitude ceiling by $1-2^{-0.31}\approx19.34\%$. This comparison applies only to the specified class of primitive sums.
+
+The accompanying rational enclosures use the positive series for $2\operatorname{arctanh}((x-1)/(x+1))$ with a geometric tail.
+
+\textbf{Scope.} The numerical comparison is reproducible in Python. The application retains the manuscript's local estimates. It is separate from the Lean patch. Corollary 7.3 subsequently excludes this class.
+\newpage
+\section{Spectral estimates and local precision}
+References here are to \src{preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026}{Absolute spectral height inequalities on the projective line}, revision \texttt{25d68c0}.
+
+\textbf{Theorem 5.1, (5.3).} We propose replacing $4.526345\ldots$ by $4.486$ inside the logarithm. For a sublist of width $r$ with $h$ internal spacings, put $b\ge h$, $\delta=r/\sqrt{2Z^2+b^2}$ and $T=b\delta$. Let $S=\sum_i d_i$ at the paper's fixed point. The off-diagonal denominators are at most $r+S$, and $d_i\le\delta$. Hence
+\[
+ T\ge S+\frac{S^2-\sum_i d_i^2}{r+S}
+ \ge S+\frac{S(S-\delta)}{r+S}.
+\]
+For $b\ge1$ this gives $T-S\ge T(T-\delta)/(r+3T)$. Apply the saving before combining the sublists. For $n=N-1>0$ and $y=\sqrt{1+Y^2}>4.486$, choose
+\[
+ M=\lceil1.7n/y\rceil,\qquad b=n/M,\qquad Z^2=y^2+1.7by .
+\]
+The appendix identifies the analytic inputs, including the case of small $y$, and details the conditional Lean result.
+
+\noindent\textbf{What is optimal?} Let $D(n,y)$ be the exponential of the infimum in OpenAI's (5.4), and write $C_*=\sqrt{(11+3\sqrt{17})/2}\exp((\sqrt{17}-3)/4)$. The accompanying argument in \texttt{CASCADE\_CONSTANT.md} gives
+\[
+ \frac{C_*ny}{1+C_*/y}\le D(n,y)\le y^2+C_*ny.
+\]
+Taking $y=t$, $n=t^2$ and dividing by $ny$ proves that $C_*=4.526345\ldots$ is the least uniform coefficient for this particular expression. Our spacing estimate changes the argument before (5.4). It gives a sufficient coefficient of $4.486$. Its optimality remains open.
+
+\noindent\textbf{Impact on (5.3).} The coefficient decreases by $0.891\%$. The decrease in the logarithm, before the outside weights, is
+\[
+ 0\le\log\frac{y+C_*n}{y+4.486n}<\log(C_*/4.486)<0.008954 .
+\]
+For $n=y$ the saving is approximately $0.00733$. At fixed $n$ it tends to zero as $y$ grows. The marker calculation on pp. 151 and 156--157 absorbs this gain in the $o(1)$ term of (8.14), leaving the limiting Beal constants unchanged.
+
+\textbf{Equation (6.30).} On a component, slots sharing a shift may share a truncation bracket. At $p=7$, take $K=\mathbb Q(\zeta_7)$, six shift-zero embeddings, one layer each and depth $4\log7$. Write $B$ for the common bracket evaluating to 7 and $\Xi$ for the product of the six kernel generators. In the arithmetic tensor ring, for positive integers $l$,
+\[
+ 7^l\in(\Xi,B^4)\quad\Longleftrightarrow\quad l\ge4.
+\]
+\noindent\textbf{Exact minimum.} Four digits suffice and one, two or three fail for this containment. OpenAI's sufficient count of 24 remains valid. The reduction is 20 digits ($83.33\%$) in this example. This minimum concerns local precision alone and is independent of the spectral coefficient.
+\newpage
+\section{Finite-depth colength of scalar evaluations}
+Fix a nonempty finite set of distinct first-order slots, one scalar source, and a multiplier $m$ nonzero on each slot. Let $w_i$ denote the normalized valuation, $\eta_i$ a kernel generator and $c_{ji}=w_j(\eta_i)$. Start with $a_i=w_i(m)$. Choose a remaining index $i$ minimizing $a_i$, record $b_k=a_i$, delete $i$, and increase each surviving $a_j$ by $c_{ji}$. For a common bracket $t$ of depth $x$ the result is
+\[
+ \ell(x)=\sum_k\min(x,b_k).
+\]
+Indeed, write $U$ for simultaneous evaluations of $mf$ plus $tN$, where $N$ is the active target. Projection to the chosen slot gives
+\[
+ 0\longrightarrow N_{\rm rest}/\{y:(0,y)\in U\}
+ \longrightarrow N/U\longrightarrow \mathcal O_{\mathbb C_p}/\mathrm{pr}_i U
+ \longrightarrow0 .
+\]
+The last ideal is generated by the cheaper of the evaluations of $m$ and $t$. If $mf$ vanishes modulo $t$ at $i$, choose a Teichm\"uller lift $u$ of $f(i)$. Minimality makes $mu$ vanish modulo $t$ throughout. Then $f-u$ is divisible by $\eta_i$. The zero slice is exactly the remaining image with multiplier $m\eta_i$, so induction proves the formula by additivity and (6.5).
+
+OpenAI's (6.26) gives a sufficient condition. In this scalar case, for $m=P T_d$, $P$ a positive integer and $d\ge0$, the exact threshold is
+\[
+ \max_i\left(d+p^{-s_i}\nu(P)+\sum_{j\ne i} c_{ij}\right).
+\]
+Indeed, to isolate slot $i$ the input must vanish at every other slot. Their kernels intersect in the product of their generators. Factor out one generator at a time, since its evaluation in each remaining target is nonzero and each target is a domain. Surjectivity then makes the isolated outputs at $i$ exactly the ideal of the displayed weight. Truncation adds no output precisely when every axis is already contained, including equality. Below that weight the corresponding axis contributes a deficit at least equal to the weight minus $x$, by (6.5). This lower bound persists by continuity.
+
+With six zero initial weights and common contact $q>0$, the pivots are $0,q,\ldots,5q$. At $x=2q$ the length is $9q$, compared with the saturated $15q$. The finite-depth value is $40\%$ below saturation.
+
+\noindent\textbf{Impact.} The formula gives the exact deficit $\sum_k\max(b_k-x,0)$ before saturation. The same pivot list works at every bracket depth, so varying the depth requires only clipping and summing. The $40\%$ difference belongs to this example and does not change a global height bound.
+
+\textbf{Formal boundary.} The Lean proof constructs the quotient equivalence and cyclic filtration. Its evaluation uses an explicit normalized length law from Lemma 6.2 and (6.5). See \texttt{beal/witt/REVIEW.md}. Real-depth extension uses continuity as on p. 95. Higher jets and general dependent rows are outside this formula. The ordering has precedents in \href{https://arxiv.org/abs/1909.01965}{Grinberg and Petrov}; priority is open.
+\newpage
+\appendix
+\section{From the spectral comparison to 4.486}
+We describe the inputs of \texttt{CascadeAggregate.coefficient4486}. Normalize by the common outside weight in (5.3). Write $R=R(J)$, $A=A(J)$ and $n=N-1$. The singleton comparison gives a cost at most $A+\frac R2\log((n+1)y^2)$. This suffices when $n=0$ or $y\le4.486$.
+
+\textbf{From (5.24) to the Lean data.} Index the weighted pairs of labels by $i$. Their weights $W_i\ge0$, widths $r_i>0$ and variances $V_i$ satisfy
+\[
+ \sum_i W_i r_i=R,\qquad \sum_i W_i r_i V_i\le R(y^2-1).
+\]
+These are the mass and variance conditions from p. 70. With $L_i$ denoting the total loss for the pair, (5.24) supplies the comparison
+\[
+ \mathrm{cost}\le A+\sum_i W_i
+ \left[r_i\left(\log Z+\frac{V_i}{2Z^2}-\frac12\right)+L_i\right].
+\]
+Split the pair into at most $M$ nonempty sublists of widths $w_{ij}$ summing to $r_i$. The cross-kernel bound on p. 70 is
+\[
+ L_i\le\sum_j E_{ij}+\tfrac12\sum_j w_{ij}\log(r_i/w_{ij}).
+\]
+The second term is at most $r_i\log M/2$. Here $E_{ij}$ is the sublist loss. The fixed point and the pivots in (5.26) and on p. 69 supply the hypotheses of \texttt{Window.bound}. The formal proof starts with these inputs. It does not construct them from the analytic windows.
+
+\textbf{Retaining the total spacing.} For each sublist put $r=w_{ij}$ and use Section 6's notation. The pivot bound with last endpoint $r+S$ gives
+\[
+ \frac{2Z^2 E_{ij}}r\le 1+\frac{b\delta Z^2}r+\frac{b(r+S)^2}{2\delta r}
+ \le 1+b(\sqrt{2Z^2+b^2}+b)-D .
+\]
+Here $\tau=b/\sqrt{2Z^2+b^2}$ and $D=b(b-1)\tau/(1+3\tau)$ for $b\ge1$, zero otherwise. Indeed $(r+T)^2-(r+S)^2\ge2r(T-S)$, so the saving is at least $b(T-S)/\delta$. It is uniform in $r$ and can be retained before summing over sublists.
+\newpage
+\section{Rounding and verification boundary}
+With $a=17/10$, $M=\lceil an/y\rceil$, $b=n/M$, $t=b/y$ and $Z^2=y^2+aby$, set $\lambda=2aby/Z^2$. We have $0<t\le1/a$ and $0<\lambda\le1$. Combining the preceding inequalities gives a cost at most $A+\frac R2\log(MZ^2e^F)$, with
+\[
+ F=\frac{y^2+b(\sqrt{2Z^2+b^2}+b)-D}{Z^2}-1,\qquad
+ \frac F\lambda=\frac{\sqrt{2+2at+t^2}+t-a}{2a}-\frac{D}{2aby}.
+\]
+The first term is increasing. For $t\le1/2$ it is below $0.24$. For $1/2<t\le1/a$ it is below $0.287$. In the second range $b=ty>2$ and $\tau>6/25$, hence
+\[
+ \frac{D}{2aby}=\frac{(1-1/b)t\tau}{2a(1+3\tau)}
+ >\frac{(1/2)(1/2)(6/25)}{2a(1+18/25)}>0.01.
+\]
+Thus $F\le0.277\lambda$. Convexity of the exponential and $M\le1+an/y$ give
+\[
+ MZ^2e^F\le My^2-any+2ae^{0.277}ny\le y^2+4.486ny .
+\]
+For a separate rational check, put $x=277/1000$. The exponential tail after degree three is bounded by a geometric series, so
+\[
+ 3.4e^x\le\frac{17}{5}
+ \left(1+x+\frac{x^2}2+\frac{x^3}6+
+ \frac{x^4}{24(1-x/5)}\right)
+ =\frac{847337589219499}{188920000000000}<4.486 .
+\]
+
+\textbf{Scope of the formal statement.} The Lean theorem takes the singleton inequality and the existence of the comparison data for admissible $M,Z$ as explicit hypotheses. Its conclusion uses $4486/1000$. Neither this rounding nor the optimization of (5.4) determines the least coefficient achievable by further changes to the argument.
+
+\textbf{Reproduction.} Run these commands in the spectral directory.\par\smallskip\texttt{bash replay.sh}\\\texttt{python3 audit\_cascade\_rationals.py}\par This standalone calculation uses its own pinned toolchain. The main Beal verification does not import it.
+\end{document}

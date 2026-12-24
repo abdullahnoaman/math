@@ -1,0 +1,3 @@
+Height arithmetic passed, conditional on the input inequalities.
+Trace candidate and residue exclusions passed.
+Conditional refined log bounds D, X: 39.29018693487428 39.293599183731224

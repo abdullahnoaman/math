@@ -1,0 +1,30 @@
+✔ [4197/4214] Built MathProofs.JetPrecision (21s)
+✔ [4199/4224] Built MathProofs.CascadeSpacing (25s)
+✔ [4212/4296] Built MathProofs.JetAxis (14s)
+✔ [5241/5288] Built MathProofs.CascadeRounding (14s)
+✔ [5247/5288] Built MathProofs.JetHigher (14s)
+✔ [5251/5288] Built MathProofs.JetDigits (16s)
+✔ [5254/5288] Built MathProofs.JetSimultaneous (17s)
+✔ [5255/5288] Built MathProofs.CascadeAggregate (19s)
+✔ [5283/5288] Built MathProofs.JetExample (13s)
+✔ [5285/5288] Built MathProofs.JetReal (12s)
+✔ [5287/5288] Built MathProofs.JetBridge (17s)
+Build completed successfully (5288 jobs).
+'CascadeSpacing.corrected_loss_of_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeRounding.uniform_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAggregate.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAggregate.pair_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAggregate.average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CascadeAggregate.coefficient4486' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetAxis.isolated_output_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetAxis.deficit_eq_zero_iff_max_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetBridge.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetReal.real_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetReal.integral_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetHigher.product_lift' depends on axioms: [propext, Quot.sound]
+'JetHigher.scalar_stabilization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetDigits.pow_mem_span_of_digitCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetDigits.digitCount_le_digitCountForComponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetDigits.pow_mem_span_single_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JetDigits.six_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed 17 axiom checks.

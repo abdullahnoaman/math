@@ -1,0 +1,8 @@
+patched factory AST validation: PASS
+custom GF49: Matrix_generic_dense is_conway= False
+default GF49: Matrix_gfpn_dense is_conway= True
+2x2 and 2x3*3x2 scalar oracles: PASS
+
+The script extracted only the patched `get_matrix_class` function from a
+temporary copy, compiled it with the installed Sage module globals, and did not
+modify the installed package.

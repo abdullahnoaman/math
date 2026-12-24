@@ -1,0 +1,17 @@
+Tue Dec  8 04:14:32 UTC 2026
+Darwin [hostname omitted] 25.5.0 Darwin Kernel Version 25.5.0: Mon Apr 27 20:39:29 PDT 2026; root:xnu-12377.121.6~2/RELEASE_ARM64_T8142 arm64
+SageMath version 10.9, Release Date: 2026-05-04
+Sage: SageMath version 10.9, Release Date: 2026-05-04
+modulus: x^2 + x + 6   Conway polynomial: x^2 + 6*x + 3
+1x1: matrix(F, [[b]])^2 = b + 4  but b*b = 6*b + 1  -> agree: False
+GF(49), modulus x^2+x-1, dense                 Matrix_gfpn_dense        agree: False
+    Sage M*M = [6*b + 6, b, 4*b + 3, 2*b + 3] 
+    by hand  = [6*b + 6, b, 6*b + 6, 0]
+GF(49), modulus x^2+x-1, sparse=True           Matrix_generic_sparse    agree: True
+GF(49), default (Conway) modulus, dense        Matrix_gfpn_dense        agree: True
+GF(7^3), modulus x^3+6x+5, dense               Matrix_generic_dense     agree: True
+GF(7^3), default modulus, dense                Matrix_generic_dense     agree: True
+impl='pari_ffelt': constructs fine
+
+bug present: True
+all checks passed (this script only reports)

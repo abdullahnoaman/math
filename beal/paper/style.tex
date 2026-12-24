@@ -1,0 +1,22 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,hyperref}
+\hypersetup{hidelinks,pdfauthor={Abdullah Noaman}}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape A. Noaman}
+\fancyhead[R]{\small\itshape\shorttitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\newcommand{\heading}[2]{%
+\thispagestyle{plain}
+\hypersetup{pdftitle={\shorttitle}}
+\begin{center}
+{\LARGE\bfseries #1\par}\vspace{9pt}
+{\large Abdullah Noaman\par}\vspace{4pt}
+{\small December 24, 2026\par}
+\end{center}
+\begin{abstract}\noindent #2\end{abstract}}
+\newcommand{\src}[2]{\href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/#1}{#2}}

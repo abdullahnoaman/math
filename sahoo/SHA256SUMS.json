@@ -1,0 +1,18 @@
+{
+  "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "README.md": "28c6f05cefa9a24e8856a285a817c4e4a59a81c3af2ad60e90bd3e173a5411df",
+  "REVIEW_CHECKLIST.md": "2b4dc33139931581ad32fbad0dc0e32727b6818e03e899dda6399d397a15e128",
+  "check_all.log": "2553c11c0622cf6a419bb84953f91fb648ab0047e159488fa3535ef19d5ebb95",
+  "check_all.py": "ddd34a5bb5d9ff846368a9572fc02244aa51f1adefa891a5e3871d379c22d9ef",
+  "note.md": "8a7dff28bbeddba4aa764e92bc1b3ecd6c2a0c09d324b3d4ecba922304a3fc27",
+  "relative_exact.gp": "47722ec1fe7c2dbe0054433e028cf9e455f71f402b858a611a93a834561b0498",
+  "relative_exact.txt": "82015e44d9f60bb1422fdd8dae962702a8378d69d0a71d41ec21fab97a3158da",
+  "source-notes.md": "7f3ee85f80ecc7365a6c4f4f150367104303a16440719d519fb3e59d45c629d3",
+  "verify_f2.log": "3d2771e080cd0373cce81ce687053db8d582b94b49c5a6dbe0d4ec9b991248cd",
+  "verify_f2.py": "371f545184b70d6637ae03a59218517f3d330926583e315cef31e6946d28b16d",
+  "lean_sources/Sahoo197.lean": "0fffd8633a54972dbc4a1cb8a6a89e5e4b5e9b57b7affb3f401a8557655ef227",
+  "lean_sources/SahooSign.lean": "cd28cb64b67c2f8558e017fddbd8e40041431052b1af6cbfac76f10847e8c1f0",
+  "paper/Sahoo.pdf": "38f283064c25e1e972c0316ab691af377c5ff0b71d68336a8df26d41baea7e55",
+  "paper/Sahoo.tex": "60801d64bcf6f2dbfc999ba53490275e33dd201a9d8610a44d13ccd9656dab7f",
+  "paper/style.tex": "61c7fdcf085c136f4fda51997f9a28a0f58c493f103003960f0a2f9a1a8d01a7"
+}

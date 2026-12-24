@@ -1,0 +1,334 @@
+diff --git a/lean/OAI/NumberTheory/Beal/Pair/Height.lean b/lean/OAI/NumberTheory/Beal/Pair/Height.lean
+--- a/lean/OAI/NumberTheory/Beal/Pair/Height.lean
++++ b/lean/OAI/NumberTheory/Beal/Pair/Height.lean
+@@ -109,31 +109,190 @@
+     linarith only [rb.c6 h.acb fx fz (fy.mono (by decide)), ln, arch, cx, cy, d]
+   exact ⟨h.logb_le.trans_lt lim, by linarith only [lim, cy, d, ln]⟩
+ 
++private theorem close18 (h : PrimitiveSum X Y Z)
++    (gap : log Z ≤ logHt X Y Z - 18 * log 2) :
++    logHt X Y Z - 0.00001 ≤ log X ∧ logHt X Y Z - 0.00001 ≤ log Y := by
++  have aux (T : ℕ) (pt : 0 < T) (ht : max X (max Y Z) ≤ T+Z) :
++      logHt X Y Z - 0.00001 ≤ log T := by
++    have pz := h.c_pos
++    by_contra! small
++    have u : logHt X Y Z ≤ log ((T : ℝ) + Z) := by
++      have hm : 0 < max X (max Y Z) := by omega
++      exact log_le_log (by exact_mod_cast hm) (by exact_mod_cast ht)
++    replace u := u.trans (gap_add (by positivity) (by positivity) 17 small.le
++      (by push_cast; linarith only [gap, log_two_gt_d9]))
++    linarith only [u]
++  exact ⟨aux X h.a_pos (by have := h.b_le; omega), aux Y h.b_pos (by have := h.a_le; omega)⟩
++
++set_option exponentiation.threshold 8192 in
++public theorem bound355_refined (d6 : DegreeSix) (d12 : DegreeTwelve)
++    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 5 Y) (fz : Full 5 Z)
++    (ord : Z ≤ Y) :
++    Y^39 < 2^7388 ∧ Z^25 < 2^3929 := by
++  have py0 := h.b_pos
++  have pz0 := h.c_pos
++  rw [bits (by positivity), bits (by positivity), Nat.cast_pow, Nat.cast_pow, log_pow, log_pow]
++  push_cast
++  have ln := log_two_gt_d9
++  rcases lt_or_ge (logHt X Y Z) (157.16 * log 2) with sm | big
++  · exact ⟨by linarith only [sm, ln, h.logb_le], by linarith only [sm, h.logc_le]⟩
++  have d := combo d6 h fx fy fz .five .five (by linarith only [big, ln])
++  have gap : log Z ≤ logHt X Y Z - 18 * log 2 := by
++    linarith only [big, d, half h ord, ln]
++  obtain ⟨cx, cy⟩ := close18 h (by linarith only [gap, ln])
++  have lim : logHt X Y Z < (7388 / 39) * log 2 := by
++    rcases lt_or_ge (logHt X Y Z) (185 * log 2) with low | high
++    · linarith only [low, ln]
++    have gap30 : log Z ≤ logHt X Y Z - 30 * log 2 := by
++      linarith only [high, cy, d, ln]
++    have py := h.b_pos
++    have pz := h.c_pos
++    have arch : log (sqrt Y + sqrt Z) ≤ logHt X Y Z / 2 + 1 / 2^15 := by
++      apply gap_add (by positivity) (by positivity)
++      · rw [log_sqrt (by positivity)]
++        linarith only [h.logb_le]
++      · rw [log_sqrt (by positivity)]
++        push_cast
++        linarith only [gap30]
++    have cost := d12.bound h fx (fy.mono (by decide)) (fz.mono (by decide))
++      (by linarith only [big, ln])
++    linarith only [cx, cost, arch, ln]
++  exact ⟨by linarith only [lim, h.logb_le], by linarith only [lim, cy, d, ln]⟩
++
++
++set_option maxRecDepth 4096 in
++set_option exponentiation.threshold 8192 in
++public theorem sum355_refined {y z : ℕ} (hy : (y^5)^39 < 2^7388) (hz : (z^5)^25 < 2^3929) :
++    y + z < 6359^3 := by
++  rw [← pow_mul] at hy hz
++  have hy' : y < 254201129974 := lt_of_pow_lt_pow_left' 195 (hy.trans_le (by decide))
++  have hz' : z < 2897175632 := lt_of_pow_lt_pow_left' 125 (hz.trans_le (by decide))
++  omega
++
++public theorem bound355_fractional (d6 : DegreeSix) (d12 : DegreeTwelve)
++    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 5 Y) (fz : Full 5 Z)
++    (ord : Z ≤ Y) :
++    Y^2 < 2^379 ∧ Z^5 < 2^786 := by
++  have py0 := h.b_pos
++  have pz0 := h.c_pos
++  rw [bits (by positivity), bits (by positivity), Nat.cast_pow, Nat.cast_pow, log_pow, log_pow]
++  push_cast
++  have ln := log_two_gt_d9
++  rcases lt_or_ge (logHt X Y Z) (157.2 * log 2) with sm | big
++  · exact ⟨by linarith only [sm, ln, h.logb_le], by linarith only [sm, h.logc_le]⟩
++  have d := combo d6 h fx fy fz .five .five (by linarith only [big, ln])
++  have gap : log Z ≤ logHt X Y Z - 18 * log 2 := by
++    linarith only [big, d, half h ord, ln]
++  obtain ⟨cx, cy⟩ := close h (by linarith only [gap, ln])
++  have py := h.b_pos
++  have pz := h.c_pos
++  have arch : log (sqrt Y + sqrt Z) ≤ logHt X Y Z / 2 + 1 / 2^9 := by
++    apply gap_add (by positivity) (by positivity)
++    · rw [log_sqrt (by positivity)]
++      linarith only [h.logb_le]
++    · rw [log_sqrt (by positivity)]
++      push_cast
++      linarith only [gap]
++  have cost := d12.bound h fx (fy.mono (by decide)) (fz.mono (by decide))
++    (by linarith only [big, ln])
++  have lim : logHt X Y Z < 189.5 * log 2 := by
++    linarith only [cx, cost, arch, ln]
++  exact ⟨by linarith only [lim, h.logb_le], by linarith only [lim, cy, d, ln]⟩
++
++
++set_option maxRecDepth 4096 in
++set_option exponentiation.threshold 1024 in
++public theorem sum355_fractional {y z : ℕ} (hy : (y^5)^2 < 2^379) (hz : (z^5)^5 < 2^786) :
++    y + z < 6378^3 := by
++  rw [← pow_mul] at hy hz
++  have hy' : y < 256470155824 := lt_of_pow_lt_pow_left' 10 (hy.trans_le (by decide))
++  have hz' : z < 2913285610 := lt_of_pow_lt_pow_left' 25 (hz.trans_le (by decide))
++  omega
++
++-- Preserve the original public interface for downstream users.
++set_option maxRecDepth 4096 in
++set_option exponentiation.threshold 1024 in
+ public theorem bound355 (d6 : DegreeSix) (d12 : DegreeTwelve)
+     (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 5 Y) (fz : Full 5 Z)
+     (ord : Z ≤ Y) :
+     Y < 2^191 ∧ Z < 2^165 := by
+-  rw [bits h.b_pos, bits h.c_pos]
+-  push_cast
+-  have ln := log_two_gt_d9
+-  rcases lt_or_ge (logHt X Y Z) (165 * log 2) with sm | big
++  obtain ⟨hy, hz⟩ := bound355_fractional d6 d12 h fx fy fz ord
++  exact ⟨lt_of_pow_lt_pow_left' 2 (hy.trans_le (by decide)),
++    lt_of_pow_lt_pow_left' 5 (hz.trans_le (by decide))⟩
++
++/-- Retain both seven-full weights and charge the smaller term in c6. -/
++public theorem bound377 (rb : RationalBounds) (d6 : DegreeSix)
++    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 7 Y) (fz : Full 7 Z)
++    (ord : Z ≤ Y) : logHt X Y Z < 95 * log 2 := by
++  by_contra! big
++  have ln := log_two_gt_d9
++  have d := combo d6 h fx fy fz .seven .seven (by linarith only [big, ln])
++  have gap : log Z ≤ logHt X Y Z - 30 * log 2 := by
++    linarith only [big, d, half h ord, ln]
++  obtain ⟨cx,cy⟩ := close18 h (by linarith only [gap, ln])
++  have arch := root_bound h 10 (by push_cast; linarith only [gap])
++  rw [add_comm (_ ^ _)] at arch
++  have cost := rb.c6 h.acb fx (fz.mono (by decide)) (fy.mono (by decide))
++  linarith only [cost, big, ln, arch, cx, cy, d]
++
++public theorem bothSeven (rb : RationalBounds) (d6 : DegreeSix)
++    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 7 Y) (fz : Full 7 Z) :
++    Y < 2^95 ∧ Z < 2^95 := by
++  have lim : logHt X Y Z < 95 * log 2 := by
++    rcases le_total Z Y with ord | ord
++    · exact bound377 rb d6 h fx fy fz ord
++    · have b := bound377 rb d6 h.acb fx fz fy ord
++      rwa [show logHt X Z Y = logHt X Y Z by unfold logHt; rw [max_comm Z Y]] at b
++  rw [bits h.b_pos, bits h.c_pos]
++  push_cast
++  exact ⟨h.logb_le.trans_lt lim, h.logc_le.trans_lt lim⟩
++
++/-- No reduction or ordering of the exponents is needed for the sum bound. -/
++public theorem sum_ge_five (d6 : DegreeSix) (d12 : DegreeTwelve)
++    {x y z i j k : ℕ} (hi : 3 ≤ i) (hj : 5 ≤ j) (hk : 5 ≤ k)
++    (h : PrimitiveSum (x^i) (y^j) (z^k)) : y + z < 6359^3 := by
++  have positive {a n : ℕ} (ha : 0 < a^n) (hn : 0 < n) : 0 < a := by
++    by_contra! le
++    rw [show a = 0 by omega, zero_pow hn.ne'] at ha
++    omega
++  have px := positive h.a_pos (by omega)
++  have py := positive h.b_pos (by omega)
++  have pz := positive h.c_pos (by omega)
++  have fx := (Full.pow px i).mono hi
++  have fy := (Full.pow py j).mono hj
++  have fz := (Full.pow pz k).mono hk
++  have vy := Nat.pow_le_pow_right py hj
++  have vz := Nat.pow_le_pow_right pz hk
++  rcases le_total (z^k) (y^j) with ord | ord
++  · obtain ⟨a,b⟩ := bound355_refined d6 d12 h fx fy fz ord
++    exact sum355_refined ((Nat.pow_le_pow_left vy _).trans_lt a)
++      ((Nat.pow_le_pow_left vz _).trans_lt b)
++  · obtain ⟨a,b⟩ := bound355_refined d6 d12 h.acb fx fz fy ord
++    rw [add_comm]
++    exact sum355_refined ((Nat.pow_le_pow_left vz _).trans_lt a)
++      ((Nat.pow_le_pow_left vy _).trans_lt b)
++
++/-- The smaller five-full term always fits the small rectangle. -/
++public theorem bound375_direct (rb : RationalBounds) (d6 : DegreeSix)
++    (h : PrimitiveSum X Y Z) (fx : Full 3 X) (fy : Full 7 Y) (fz : Full 5 Z)
++    (ord : Z ≤ Y) : Y < 2^102 ∧ Z < 2^75 := by
++  rw [bits h.b_pos, bits h.c_pos]
++  push_cast
++  have ln := log_two_gt_d9
++  rcases lt_or_ge (logHt X Y Z) (75 * log 2) with sm | big
+   · exact ⟨by linarith only [sm, ln, h.logb_le], h.logc_le.trans_lt sm⟩
+-  have d := combo d6 h fx fy fz .five .five (by linarith only [big, ln])
+-  have gap : (2:ℝ)^8 * Z ≤ Y := by
+-    have py := h.b_pos
+-    have pz := h.c_pos
+-    rw [← log_le_log_iff (by positivity) (by positivity),
+-      log_mul (by positivity) (by positivity), log_pow]
+-    push_cast
+-    linarith only [big, d, half h ord, ln]
+-  have lim := d12.sharp h.acb fx (fz.mono (by decide)) (fy.mono (by decide))
+-    (by exact_mod_cast gap)
+-  rw [max_comm Z Y] at lim
+-  have lim' : logHt X Y Z < 191 * log 2 := by
+-    have hm : 0 < max X (max Y Z) := by have := h.a_pos; omega
+-    rw [bits hm] at lim
+-    push_cast only [Nat.cast_ofNat] at lim
+-    exact lim
+-  exact ⟨h.logb_le.trans_lt lim', by linarith only [lim', half h ord, d, ln]⟩
++  have d := combo d6 h fx fy fz .seven .five (by linarith only [big, ln])
++  rcases lt_or_ge (logHt X Y Z) (90 * log 2) with mid | high
++  · exact ⟨by linarith only [mid, ln, h.logb_le],
++      by linarith only [mid, half h ord, d, ln]⟩
++  have gap : log Z ≤ logHt X Y Z - 18 * log 2 := by
++    linarith only [high, d, half h ord, ln]
++  obtain ⟨cx,cy⟩ := close18 h gap
++  have lim : logHt X Y Z < 102 * log 2 := by
++    by_contra! large
++    have arch := root_bound h 9 (by push_cast; linarith only [large,d,cy,ln])
++    rw [add_comm (_ ^ _)] at arch
++    linarith only [rb.c6 h.acb fx fz (fy.mono (by decide)), ln, arch, cx, cy, d, large]
++  exact ⟨h.logb_le.trans_lt lim, by linarith only [lim,cy,d,ln]⟩
+ 
+ end OAI.NumberTheory.Beal.Pair
+diff --git a/lean/OAI/NumberTheory/Beal/Pair/Ranges.lean b/lean/OAI/NumberTheory/Beal/Pair/Ranges.lean
+--- a/lean/OAI/NumberTheory/Beal/Pair/Ranges.lean
++++ b/lean/OAI/NumberTheory/Beal/Pair/Ranges.lean
+@@ -92,11 +92,11 @@
+   (Each (exps 4 73) fun i =>
+     Each (exps i 73) fun j =>
+       Job i j (exps (max j 5) 73) (2^74) (2^74)) ∧
+-  -- i=3, j,k ≥ 7; bound 102 bits.
+-  (Each (exps 7 103) fun j =>
+-    Job 3 j (exps j 103) (2^102) (2^102)) ∧
++  -- i=3, j,k ≥ 7; bound 95 bits.
++  (Each (exps 7 97) fun j =>
++    Job 3 j (exps j 97) (2^95) (2^95)) ∧
+   -- i=3, j=5, k ≥ 7; two rectangles, bits (75,102) or (129,99).
+-  Job 3 5 (exps 7 103) (2^75) (2^102) ∧
+-  Batches (fun k z => Wheel.check (z^k)) (exps 7 103) (2^99) 8
++  Job 3 5 (exps 7 101) (2^75) (2^102) ∧
++  Batches (fun k z => Wheel.check (z^k)) (exps 7 101) (2^99) 8
+ 
+ end OAI.NumberTheory.Beal.Pair.Ranges
+diff --git a/lean/OAI/NumberTheory/Beal/Pair/Rectangles.lean b/lean/OAI/NumberTheory/Beal/Pair/Rectangles.lean
+--- a/lean/OAI/NumberTheory/Beal/Pair/Rectangles.lean
++++ b/lean/OAI/NumberTheory/Beal/Pair/Rectangles.lean
+@@ -107,15 +107,15 @@
+   job_rect (each_get (each_get verified.1 hi) hj) hk
+ 
+ theorem rectSeven
+-    (hj : j ∈ exps 7 103) (hk : k ∈ exps j 103) :
+-    Rect 3 j k (2^102) (2^102) :=
++    (hj : j ∈ exps 7 97) (hk : k ∈ exps j 97) :
++    Rect 3 j k (2^95) (2^95) :=
+   job_rect (each_get verified.2.1 hj) hk
+ 
+-theorem rectFiveSmall (hk : k ∈ exps 7 103) :
++theorem rectFiveSmall (hk : k ∈ exps 7 101) :
+     Rect 3 5 k (2^75) (2^102) :=
+   job_rect verified.2.2.1 hk
+ 
+-theorem rectFiveLarge (hk : k ∈ exps 7 103) :
++theorem rectFiveLarge (hk : k ∈ exps 7 101) :
+     Rect 3 5 k (2^129) (2^99) := by
+   intro y z hz _ _ hylt hzlt pt
+   have h : Wheel.check (z^k) := batches_get verified.2.2.2 hk hz hzlt
+diff --git a/lean/OAI/NumberTheory/Beal/Pair.lean b/lean/OAI/NumberTheory/Beal/Pair.lean
+--- a/lean/OAI/NumberTheory/Beal/Pair.lean
++++ b/lean/OAI/NumberTheory/Beal/Pair.lean
+@@ -131,11 +131,9 @@
+   have px := pos h.a_pos (by decide)
+   have py := pos h.b_pos (by decide)
+   have pz := pos h.c_pos (by decide)
+-  obtain ⟨by5, bz5⟩ := bound355 d6 d12 h (Full.pow px _) (Full.pow py _) (Full.pow pz _) ord
+-  have small : y + z < 6954^3 := by
+-    have : y < 316000000000 := lt_of_pow_lt_pow_left' 5 (by5.trans_le (by decide))
+-    have : z < 2^33 := lt_of_pow_lt_pow_left' 5 (bz5.trans_le (by decide))
+-    omega
++  obtain ⟨by5, bz5⟩ := bound355_refined d6 d12 h (Full.pow px _) (Full.pow py _) (Full.pow pz _) ord
++  have small : y + z < 6954^3 :=
++    (sum355_refined by5 bz5).trans_le (by decide)
+   have X : (x : ℤ) ≠ 0 := by omega
+   have Y : (y : ℤ) ≠ 0 := by omega
+   have Z : (z : ℤ) ≠ 0 := by omega
+@@ -163,7 +161,7 @@
+ 
+ /-! ## Cube, fifth or higher, seventh or higher -/
+ 
+-private theorem red103 : ReducedExponent 103 := ⟨by decide, .inl (by decide)⟩
++private theorem red101 : ReducedExponent 101 := ⟨by decide, .inl (by decide)⟩
+ 
+ private theorem oneFifth (rb : RationalBounds) (d6 : DegreeSix)
+     (hk : ReducedExponent k) (k7 : 7 ≤ k) : Exclude 3 5 k := by
+@@ -175,16 +173,17 @@
+   have bounds : y^5 < 2^129 ∧ z^k < 2^99 ∨ y^5 < 2^75 ∧ z^k < 2^102 := by
+     rcases le_total (z^k) (y^5) with ord | ord
+     · exact .inl (bound357 rb d6 h fx fy fz ord)
+-    · rcases bound375 rb d6 h.acb fx fz fy ord with sm | pair
+-      · exact .inl ⟨by omega, sm⟩
+-      · exact .inr ⟨pair.2, pair.1⟩
+-  rw [cap (m := 103) pz (by omega : z^k < _)] at h bounds
+-  have kmem : min k 103 ∈ exps 7 103 :=
+-    mem_exps (capReduced hk red103) (by omega) (by omega) (by omega)
++    · have pair := bound375_direct rb d6 h.acb fx fz fy ord
++      exact .inr ⟨pair.2, pair.1⟩
++  rw [cap (m := 101) pz (by omega : z^k < _)] at h bounds
++  have kmem : min k 101 ∈ exps 7 101 :=
++    mem_exps (capReduced hk red101) (by omega) (by omega) (by omega)
+   have f : ReducedExponent 5 := ⟨by decide, .inl (by decide)⟩
+   rcases bounds with b|b
+   · exact liftPoint (rectFiveLarge kmem) (by decide) f (by omega) h (by omega) b.1 b.2
+   · exact liftPoint (rectFiveSmall kmem) (by decide) f (by omega) h (by omega) b.1 b.2
++
++private theorem red97 : ReducedExponent 97 := ⟨by decide, .inl (by decide)⟩
+ 
+ private theorem twoSeven (rb : RationalBounds) (d6 : DegreeSix)
+     (hj : ReducedExponent j) (hk : ReducedExponent k) (j7 : 7 ≤ j) (jk : j ≤ k) :
+@@ -195,18 +194,13 @@
+   have pz := pos h.c_pos (by omega)
+   have fy := (Full.pow py _).mono j7
+   have fz := (Full.pow pz _).mono (j7.trans jk)
+-  have bounds : y^j < 2^102 ∧ z^k < 2^102 := by
+-    rcases le_total (z^k) (y^j) with ord | ord
+-    · have := bound375 rb d6 h fx fy (fz.mono (by decide)) ord
+-      omega
+-    · have := bound375 rb d6 h.acb fx fz (fy.mono (by decide)) ord
+-      omega
+-  rw [cap (m := 103) py (by omega : y^j < _),
+-      cap (m := 103) pz (by omega : z^k < _)] at h bounds
+-  refine liftPoint (rectSeven ?_ ?_) (by decide) (capReduced hj red103)
++  have bounds := bothSeven rb d6 h fx fy fz
++  rw [cap (m := 97) py (by omega : y^j < _),
++      cap (m := 97) pz (by omega : z^k < _)] at h bounds
++  refine liftPoint (rectSeven ?_ ?_) (by decide) (capReduced hj red97)
+     (by omega) h (by omega) bounds.1 bounds.2
+-  · exact mem_exps (capReduced hj red103) (by omega) (by omega) (by omega)
+-  · exact mem_exps (capReduced hk red103) (by omega) (by omega) (by omega)
++  · exact mem_exps (capReduced hj red97) (by omega) (by omega) (by omega)
++  · exact mem_exps (capReduced hk red97) (by omega) (by omega) (by omega)
+ 
+ private theorem five_or_more (hj : ReducedExponent j) (j5 : 5 ≤ j) :
+     j = 5 ∨ 7 ≤ j := by

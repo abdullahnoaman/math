@@ -1,0 +1,14 @@
+complete patched matrix_space import: PASS
+ordinary matrix(F, ...) over all 21 GF(49) moduli: PASS
+GF(49) polynomial-reduction oracle: 50,421/50,421 passed
+GF(9): 2 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(27): 7 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(81): 17 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(243): 47 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(25): 9 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(125): 39 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(49): 20 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(121): 54 non-Conway, 1 Conway; three 2x2 products per modulus passed
+GF(169): 77 non-Conway, 1 Conway; three 2x2 products per modulus passed
+Explicit MeatAxe bypass: generator square u + 4 expected 6*u + 1
+installed matrix_space.py unchanged: PASS

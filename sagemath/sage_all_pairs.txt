@@ -1,0 +1,6 @@
+custom dense Matrix_gfpn_dense 1764 mismatches / 2401 generator square b + 4 scalar 6*b + 1
+custom sparse Matrix_generic_sparse 0 mismatches / 2401 generator square 6*b + 1 scalar 6*b + 1
+custom generic Matrix_generic_dense 0 mismatches / 2401 generator square 6*b + 1 scalar 6*b + 1
+default dense Matrix_gfpn_dense 0 mismatches / 2401 generator square d + 4 scalar d + 4
+default sparse Matrix_generic_sparse 0 mismatches / 2401 generator square d + 4 scalar d + 4
+default generic Matrix_generic_dense 0 mismatches / 2401 generator square d + 4 scalar d + 4

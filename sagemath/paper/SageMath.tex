@@ -1,0 +1,30 @@
+\input{style}
+\newcommand{\shorttitle}{Dense matrix multiplication over GF(49) in SageMath 10.9}
+\begin{document}
+\heading{A dense matrix multiplication discrepancy over $\mathbb F_{49}$ in SageMath 10.9}{A one-entry matrix over an explicitly presented finite field gives a product different from scalar multiplication. An exhaustive test over all monic irreducible quadratics over $\mathbb F_7$ isolates the discrepancy in the tested dense backend.}
+\section{Minimal example}
+Let $F=\mathbb F_7[b]/(b^2+b-1)$, writing $b$ also for the residue class. The discriminant $5$ is a nonsquare in $\mathbb F_7$. The relation gives $b^2=6b+1$. For $M=(b)$, the observed entry of $M^2$ is instead $b+4$. The difference is nonzero because $1,b$ are linearly independent over $\mathbb F_7$.
+
+Run the following in the Sage preparser.
+\begin{verbatim}
+R.<x> = GF(7)[]
+F.<b> = GF(49, modulus=x^2 + x - 1)
+M = matrix(F, [[b]])
+assert b*b == 6*b + 1
+assert (M*M)[0, 0] == b*b
+\end{verbatim}
+The final assertion fails on the recorded SageMath 10.9 installation.
+\section{Scope of the discrepancy}
+For each modulus, compare the dense one-entry product against field multiplication for all $49^2=2401$ ordered pairs.
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Presentation and implementation & Moduli & Errors per modulus\\\midrule
+Conway, dense & 1 & 0\\
+Non-Conway, dense & 20 & 1764\\
+Example above, sparse or generic & 1 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Impact.} For each non-Conway modulus, $1764/2401\approx73.47\%$ of products failed. All $42^2$ pairs outside the prime field failed, and every pair with a prime-field operand passed. Prime-field tests alone would miss this discrepancy.
+
+\textbf{Diagnosis and workaround.} The evidence suggests a missing basis conversion at the MeatAxe interface. The proposed factory fallback selects generic dense matrices for affected presentations. For default calls, importing the complete patched module from a temporary copy reduced the mismatch count from $35{,}280$ to zero in $50{,}421$ products checked by polynomial reduction. Three $2\times2$ products per presentation also passed across all 281 monic irreducible presentations of odd extension fields of order below 256. Forcing the MeatAxe class still gives the wrong square. These local tests leave full Sage CI outstanding.
+\end{document}
